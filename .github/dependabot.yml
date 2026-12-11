@@ -1,15 +1,45 @@
-# Vorgeschlagen von OpenReleasePilot: wöchentliche Updates für die erkannten Abhängigkeiten.
+# Hält npm-Module und Cargo-Crates der Desktop-App sowie SHA-gepinnte GitHub-Actions aktuell.
+# Package.swift hat keine externen Abhängigkeiten, daher kein swift-Eintrag.
+# Weniger, gebündelte PRs = weniger Lockfile-Konflikte beim seriellen Mergen durch die T3-Pipeline.
+# Majors kommen weiterhin einzeln.
 version: 2
 updates:
-  - package-ecosystem: "cargo"
-    directory: "/desktop"
+  - package-ecosystem: npm
+    directory: /desktop
     schedule:
-      interval: "weekly"
-  - package-ecosystem: "npm"
-    directory: "/desktop"
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Berlin
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: cargo
+    directory: /desktop
     schedule:
-      interval: "weekly"
-  - package-ecosystem: "github-actions"
-    directory: "/"
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Berlin
+    open-pull-requests-limit: 5
+    groups:
+      # Tauri-Crates gehören versionsgleich zusammen.
+      tauri:
+        patterns: ["tauri*"]
+      # 0.x-Minors sind bei Rust Breaking Changes – nur Patches gesammelt.
+      cargo-patch:
+        update-types: [patch]
+
+  - package-ecosystem: github-actions
+    directory: /
     schedule:
-      interval: "weekly"
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Berlin
+    groups:
+      # SHA-Pins in denselben Workflow-Dateien kollidieren sonst untereinander.
+      actions:
+        patterns: ["*"]
