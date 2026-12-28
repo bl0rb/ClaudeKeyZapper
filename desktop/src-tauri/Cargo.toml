@@ -25,7 +25,7 @@ tauri = { version = "2", features = ["macos-private-api", "tray-icon"] }
 tauri-plugin-dialog = "2"
 tauri-plugin-opener = "2"
 # Same version Tauri uses; called directly because Tauri does not report whether an effect was applied.
-window-vibrancy = "0.8"
+window-vibrancy = "0.9"
 
 # Windows has no system-wide "app is already running": a second start would add a second tray icon.
 [target.'cfg(windows)'.dependencies]
